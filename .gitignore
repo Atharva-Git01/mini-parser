@@ -1,0 +1,16 @@
+scan-env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+target/
+*.class
+*.log
+.idea/
+.vscode/
+.DS_Store
+node_modules/
+dist/
+build/
+*.egg-info/
+jetty_final....

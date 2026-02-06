@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screening Results - Recurit Solutions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Outfit', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background: radial-gradient(circle at top left, #0f172a, #1e293b);
+      color: white;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+
+<body class="font-sans overflow-x-hidden">
+  <div class="flex h-screen relative z-10">
+    <!-- Sidebar -->
+    <aside class="w-72 glass-panel border-r border-slate-800 flex flex-col p-6 hidden lg:flex">
+      <div class="flex items-center gap-3 mb-12">
+        <div
+          class="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/20">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
+            </path>
+          </svg>
+        </div>
+        <h2
+          class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400 tracking-tight">
+          Recurit Platform</h2>
+      </div>
+
+      <nav class="space-y-2 flex-1">
+        <a href="dashboard.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-400 hover:bg-white/5 hover:text-white transition-all group">
+          <svg class="w-5 h-5 opacity-70 group-hover:opacity-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6">
+            </path>
+          </svg>
+          <span class="font-medium">Overview</span>
+        </a>
+        <a href="analytics.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-400 hover:bg-white/5 hover:text-white transition-all group">
+          <svg class="w-5 h-5 opacity-70 group-hover:opacity-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2z"></path>
+          </svg>
+          <span class="font-medium">Analytics</span>
+        </a>
+        <a href="candidates.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-400 hover:bg-white/5 hover:text-white transition-all group">
+          <svg class="w-5 h-5 opacity-70 group-hover:opacity-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z">
+            </path>
+          </svg>
+          <span class="font-medium">Candidates</span>
+        </a>
+        <a href="settings.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-400 hover:bg-white/5 hover:text-white transition-all group">
+          <svg class="w-5 h-5 opacity-70 group-hover:opacity-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z">
+            </path>
+          </svg>
+          <span class="font-medium">Settings</span>
+        </a>
+      </nav>
+
+      <div class="mt-auto p-4 glass-card rounded-3xl border border-white/10">
+        <div class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 border-2 border-white/20 flex items-center justify-center font-bold">
+            RA</div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-semibold truncate">Recruiter Admin</p>
+            <p class="text-xs text-slate-400 truncate">Pro Account</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col overflow-hidden">
+      <!-- Header -->
+      <header class="h-20 glass-panel border-b border-white/5 px-8 flex items-center justify-between relative z-20">
+        <div class="flex items-center gap-8">
+          <div>
+            <h1 class="text-2xl font-bold">Screening Analysis</h1>
+            <p class="text-xs text-slate-400" id="candidate-subtitle">John Doe - Deep Technical Review</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <button
+            class="px-6 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-bold text-sm transition-all">Download
+            PDF</button>
+          <div class="flex items-center gap-2 px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-full">
+            <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+            <span class="text-[10px] font-bold text-emerald-400 uppercase">AI SCORER ACTIVE</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable Content -->
+      <div class="flex-1 overflow-y-auto p-8 space-y-8 scrollbar-hide">
+        <!-- Summary Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="glass-panel p-6 rounded-3xl text-center">
+            <p class="text-xs font-bold text-slate-400 uppercase mb-2">Final Fit Score</p>
+            <h3 class="text-5xl font-bold text-blue-400" id="final-score">85</h3>
+            <p class="text-xs text-slate-500 mt-2">Scale 0-100</p>
+          </div>
+          <div class="glass-panel p-6 rounded-3xl md:col-span-2">
+            <h4 class="text-xs font-bold text-slate-400 uppercase mb-3">AI Recruiter Summary</h4>
+            <p class="text-sm text-slate-200 leading-relaxed" id="ai-summary">
+              Strong technical background with 5+ years experience in full-stack development.
+              Excellent match for senior developer role with proven track record in React and Node.js.
+            </p>
+          </div>
+        </div>
+
+        <!-- Analysis Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- Skills Radar -->
+          <div class="glass-panel p-8 rounded-3xl">
+            <h3 class="font-bold mb-6 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+              Competency Radar
+            </h3>
+            <div class="h-[300px] w-full">
+              <canvas id="radarChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Category Breakdown -->
+          <div class="glass-panel p-8 rounded-3xl">
+            <h3 class="font-bold mb-6 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+              Category Scores
+            </h3>
+            <div class="space-y-4" id="category-bars">
+              <!-- Dynamic Bars -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Matched/Missing Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="glass-panel p-6 rounded-3xl">
+            <h4 class="font-bold text-sm mb-4 text-emerald-400">Skills Analysis</h4>
+            <div class="space-y-4">
+              <div>
+                <p class="text-[10px] font-bold text-slate-500 uppercase mb-2">Matched</p>
+                <div class="flex flex-wrap gap-2" id="skills-matched"></div>
+              </div>
+              <div>
+                <p class="text-[10px] font-bold text-slate-500 uppercase mb-2">Missing</p>
+                <div class="flex flex-wrap gap-2" id="skills-missing"></div>
+              </div>
+            </div>
+          </div>
+          <div class="glass-panel p-6 rounded-3xl">
+            <h4 class="font-bold text-sm mb-4 text-blue-400">Tech Stack</h4>
+            <div class="space-y-4">
+              <div>
+                <p class="text-[10px] font-bold text-slate-500 uppercase mb-2">Matched</p>
+                <div class="flex flex-wrap gap-2" id="tech-matched"></div>
+              </div>
+              <div>
+                <p class="text-[10px] font-bold text-slate-500 uppercase mb-2">Missing</p>
+                <div class="flex flex-wrap gap-2" id="tech-missing"></div>
+              </div>
+            </div>
+          </div>
+          <div class="glass-panel p-6 rounded-3xl">
+            <h4 class="font-bold text-sm mb-4 text-purple-400">Tools & Env</h4>
+            <div class="space-y-4">
+              <div>
+                <p class="text-[10px] font-bold text-slate-500 uppercase mb-2">Matched</p>
+                <div class="flex flex-wrap gap-2" id="tools-matched"></div>
+              </div>
+              <div>
+                <p class="text-[10px] font-bold text-slate-500 uppercase mb-2">Missing</p>
+                <div class="flex flex-wrap gap-2" id="tools-missing"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Strengths / Gaps -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="glass-panel p-8 rounded-3xl border-l-4 border-emerald-500">
+            <h3 class="font-bold mb-4 flex items-center gap-2 text-emerald-400">
+              Key Strengths
+            </h3>
+            <ul class="space-y-3 text-sm text-slate-300" id="strengths-list"></ul>
+          </div>
+          <div class="glass-panel p-8 rounded-3xl border-l-4 border-rose-500">
+            <h3 class="font-bold mb-4 flex items-center gap-2 text-rose-400">
+              Identified Gaps
+            </h3>
+            <ul class="space-y-3 text-sm text-slate-300" id="gaps-list"></ul>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const filename = urlParams.get('filename');
+
+    async function loadData() {
+      if (!filename) return;
+      try {
+        const res = await fetch(`api/results/${encodeURIComponent(filename)}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        renderPage(data);
+      } catch (e) { console.error(e); }
+    }
+
+    function renderPage(data) {
+      document.getElementById('candidate-subtitle').textContent = data.candidate_name || filename;
+      document.getElementById('final-score').textContent = Math.round(data.final_score || 0);
+      document.getElementById('ai-summary').textContent = data.recruiter_text_summary || 'No summary available.';
+
+      // Category Bars
+      const scores = data.summary_scores || {};
+      const barContainer = document.getElementById('category-bars');
+      const cats = [
+        { label: 'Experience', key: 'experience_score', color: 'bg-blue-500' },
+        { label: 'Skills', key: 'skills_score', color: 'bg-emerald-500' },
+        { label: 'Tech Stack', key: 'technologies_score', color: 'bg-purple-500' },
+        { label: 'Projects', key: 'projects_score', color: 'bg-indigo-500' }
+      ];
+      barContainer.innerHTML = cats.map(c => `
+                <div>
+                    <div class="flex justify-between text-[10px] font-bold uppercase tracking-wider mb-1">
+                        <span class="text-slate-400">${c.label}</span>
+                        <span class="text-white">${scores[c.key] || 0}%</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                        <div class="h-full ${c.color}" style="width: ${scores[c.key] || 0}%"></div>
+                    </div>
+                </div>
+            `).join('');
+
+      // Tags
+      const renderTags = (items, color) => items.map(i => `
+                <span class="px-2 py-1 ${color} bg-opacity-10 text-[10px] font-bold rounded-lg border border-${color.split('-')[1]}-500/20">${i}</span>
+            `).join('');
+
+      const matched = data.matched_items || {};
+      document.getElementById('skills-matched').innerHTML = renderTags(matched.skills?.matched || [], 'text-emerald-400');
+      document.getElementById('skills-missing').innerHTML = renderTags(matched.skills?.missing || [], 'text-rose-400');
+      document.getElementById('tech-matched').innerHTML = renderTags(matched.technologies?.matched || [], 'text-blue-400');
+      document.getElementById('tech-missing').innerHTML = renderTags(matched.technologies?.missing || [], 'text-rose-400');
+      document.getElementById('tools-matched').innerHTML = renderTags(matched.tools?.matched || [], 'text-purple-400');
+      document.getElementById('tools-missing').innerHTML = renderTags(matched.tools?.missing || [], 'text-rose-400');
+
+      // Strengths/Gaps
+      const struct = data.structured_explanation || {};
+      document.getElementById('strengths-list').innerHTML = (struct.strengths || []).map(s => `<li>• ${s}</li>`).join('');
+      const gaps = [...(struct.skill_gaps || []), ...(struct.tech_gaps || [])].slice(0, 5);
+      document.getElementById('gaps-list').innerHTML = gaps.map(g => `<li>• ${g}</li>`).join('');
+
+      // Radar Chart
+      updateRadar(scores);
+    }
+
+    function updateRadar(scores) {
+      const ctx = document.getElementById('radarChart').getContext('2d');
+      const data = [
+        scores.experience_score || 0,
+        scores.skills_score || 0,
+        scores.technologies_score || 0,
+        scores.tools_score || 0,
+        scores.projects_score || 0,
+        scores.relevant_experience_score || 0
+      ];
+
+      new Chart(ctx, {
+        type: 'radar',
+        data: {
+          labels: ['Exp', 'Skill', 'Tech', 'Tool', 'Proj', 'RelExp'],
+          datasets: [{
+            data: data,
+            backgroundColor: 'rgba(59, 130, 246, 0.2)',
+            borderColor: '#3b82f6',
+            borderWidth: 2,
+            pointBackgroundColor: '#fff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              grid: { color: 'rgba(255,255,255,0.05)' },
+              angleLines: { color: 'rgba(255,255,255,0.05)' },
+              pointLabels: { color: '#94a3b8', font: { size: 10 } },
+              ticks: { display: false }
+            }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+    window.onload = loadData;
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Recurit Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: radial-gradient(circle at top left, #0f172a, #1e293b);
+            color: white;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+
+<body class="font-sans overflow-x-hidden">
+    <!-- Background Decor -->
+    <div
+        class="fixed top-0 -left-20 w-96 h-96 bg-purple-600 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob">
+    </div>
+    <div class="fixed top-0 -right-20 w-96 h-96 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob"
+        style="animation-delay: 2s"></div>
+    <div class="fixed -bottom-20 left-1/2 w-96 h-96 bg-emerald-600 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob"
+        style="animation-delay: 5s"></div>
+
+    <div class="flex h-screen relative z-10">
+        <!-- Sidebar -->
+        <aside class="w-72 glass-panel border-r border-slate-800 flex flex-col p-6 hidden lg:flex">
+            <div class="flex items-center gap-3 mb-12">
+                <div
+                    class="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/20">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z">
+                        </path>
+                    </svg>
+                </div>
+                <h2
+                    class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400 tracking-tight">
+                    Recurit Platform</h2>
+            </div>
+            <nav class="space-y-2 flex-1">
+                <a href="dashboard.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-400 hover:bg-white/5 hover:text-white transition-all group">
+                    <svg class="w-5 h-5 opacity-70 group-hover:opacity-100" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6">
+                        </path>
+                    </svg>
+                    <span class="font-medium">Overview</span>
+                </a>
+                <a href="analytics.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-400 hover:bg-white/5 hover:text-white transition-all group">
+                    <svg class="w-5 h-5 opacity-70 group-hover:opacity-100" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2z"></path>
+                    </svg>
+                    <span class="font-medium">Analytics</span>
+                </a>
+                <a href="candidates.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-2xl text-slate-400 hover:bg-white/5 hover:text-white transition-all group">
+                    <svg class="w-5 h-5 opacity-70 group-hover:opacity-100" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z">
+                        </path>
+                    </svg>
+                    <span class="font-medium">Candidates</span>
+                </a>
+                <a href="settings.html"
+                    class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-400 group transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z">
+                        </path>
+                    </svg>
+                    <span class="font-medium">Settings</span>
+                </a>
+            </nav>
+
+            <div class="mt-auto p-4 glass-card rounded-3xl border border-white/10">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 border-2 border-white/20 flex items-center justify-center font-bold">
+                        RA</div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm font-semibold truncate">Recruiter Admin</p>
+                        <p class="text-xs text-slate-400 truncate">Pro Account</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="flex-1 flex flex-col overflow-hidden">
+            <!-- Topbar -->
+            <header
+                class="h-20 glass-panel border-b border-white/5 px-8 flex items-center justify-between relative z-20">
+                <div class="flex items-center gap-8">
+                    <div>
+                        <h1 class="text-2xl font-bold">Platform Settings</h1>
+                        <p class="text-xs text-slate-400">Configure your personal and workspace preferences</p>
+                    </div>
+                </div>
+            </header>
+
+            <div class="flex-1 overflow-y-auto p-8 space-y-8 scrollbar-hide">
+                <div class="max-w-4xl mx-auto w-full space-y-8">
+                    <!-- Profile Section -->
+                    <section class="glass-panel p-8 rounded-3xl border border-white/5">
+                        <h3 class="text-lg font-bold mb-8 flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-xl bg-blue-500/20 flex items-center justify-center">
+                                <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                </svg>
+                            </div>
+                            User Profile
+                        </h3>
+                        <div class="flex flex-col md:flex-row gap-10 items-start">
+                            <div class="relative group mx-auto md:mx-0">
+                                <div
+                                    class="w-32 h-32 rounded-[2.5rem] bg-gradient-to-br from-indigo-500/20 to-purple-600/20 border-2 border-white/10 flex items-center justify-center text-4xl font-bold shadow-2xl overflow-hidden backdrop-blur-xl">
+                                    <div
+                                        class="absolute inset-0 bg-gradient-to-br from-indigo-500 to-purple-600 opacity-20 group-hover:opacity-40 transition-opacity">
+                                    </div>
+                                    <span class="relative z-10 text-white/80">RA</span>
+                                </div>
+                                <button
+                                    class="absolute -bottom-2 -right-2 p-2.5 bg-blue-500 text-white rounded-2xl border-4 border-[#1e293b] hover:scale-110 active:scale-95 transition-all shadow-lg">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z">
+                                        </path>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-8 w-full">
+                                <div class="space-y-3 font-semibold group">
+                                    <label
+                                        class="text-[10px] text-slate-500 uppercase tracking-[0.2em] px-1 hover:text-blue-400 transition-colors">Full
+                                        Name</label>
+                                    <input type="text" value="Recruiter Admin"
+                                        class="w-full p-4 bg-white/5 rounded-2xl border border-white/10 focus:border-blue-500/40 focus:bg-white/[0.08] focus:outline-none transition-all placeholder-slate-600">
+                                </div>
+                                <div class="space-y-3 font-semibold group">
+                                    <label
+                                        class="text-[10px] text-slate-500 uppercase tracking-[0.2em] px-1 hover:text-blue-400 transition-colors">Email
+                                        Address</label>
+                                    <input type="email" value="admin@recurit.pro"
+                                        class="w-full p-4 bg-white/5 rounded-2xl border border-white/10 focus:border-blue-500/40 focus:bg-white/[0.08] focus:outline-none transition-all placeholder-slate-600">
+                                </div>
+                                <div class="space-y-3 font-semibold group">
+                                    <label
+                                        class="text-[10px] text-slate-500 uppercase tracking-[0.2em] px-1 hover:text-blue-400 transition-colors">Job
+                                        Role</label>
+                                    <input type="text" value="Talent Acquisition Lead"
+                                        class="w-full p-4 bg-white/5 rounded-2xl border border-white/10 focus:border-blue-500/40 focus:bg-white/[0.08] focus:outline-none transition-all placeholder-slate-600">
+                                </div>
+                                <div class="space-y-3 font-semibold">
+                                    <label
+                                        class="text-[10px] text-slate-500 uppercase tracking-[0.2em] px-1">Subscription
+                                        Plan</label>
+                                    <div
+                                        class="w-full p-1 bg-white/5 rounded-2xl border border-white/10 flex items-center justify-between">
+                                        <div class="px-4 py-3 flex items-center gap-3">
+                                            <div
+                                                class="w-2 h-2 rounded-full bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.6)] animate-pulse">
+                                            </div>
+                                            <span class="text-sm font-bold text-slate-200">PRO Plan</span>
+                                        </div>
+                                        <button
+                                            class="m-1 px-5 py-2.5 bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-[10px] font-black text-white rounded-xl shadow-lg transition-all active:scale-95">UPGRADE</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Style Hub -->
+                    <section class="glass-panel p-8 rounded-3xl border border-white/5">
+                        <h3 class="text-lg font-bold mb-8 flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-xl bg-emerald-500/20 flex items-center justify-center">
+                                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01">
+                                    </path>
+                                </svg>
+                            </div>
+                            Style Hub
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                            <div>
+                                <label
+                                    class="text-[10px] font-black text-slate-500 uppercase tracking-widest block mb-5">Interface
+                                    Theme</label>
+                                <div class="space-y-4">
+                                    <button
+                                        class="w-full p-4 glass-card rounded-2xl border-blue-500/50 bg-blue-500/10 flex items-center gap-4 text-left group transition-all ring-1 ring-blue-500/20">
+                                        <div
+                                            class="w-12 h-10 bg-slate-900 rounded-xl border border-white/10 relative overflow-hidden flex items-center justify-center">
+                                            <div class="absolute inset-0 bg-blue-500 opacity-5"></div>
+                                            <div
+                                                class="w-6 h-1 bg-blue-500 rounded-full shadow-[0_0_8px_rgba(59,130,246,0.5)]">
+                                            </div>
+                                        </div>
+                                        <div class="flex-1">
+                                            <p class="text-xs font-bold text-white">Dark (Deep)</p>
+                                            <p class="text-[9px] text-slate-400 overflow-hidden truncate">High contrast,
+                                                low fatigue</p>
+                                        </div>
+                                        <div class="w-4 h-4 rounded-full border-4 border-blue-500 bg-slate-900"></div>
+                                    </button>
+                                    <button
+                                        class="w-full p-4 glass-card rounded-2xl border-white/5 hover:border-white/20 hover:bg-white/[0.02] flex items-center gap-4 text-left group transition-all">
+                                        <div
+                                            class="w-12 h-10 bg-slate-100 rounded-xl border border-slate-300 relative overflow-hidden flex items-center justify-center">
+                                            <div class="w-6 h-1 bg-blue-500 rounded-full"></div>
+                                        </div>
+                                        <div class="flex-1">
+                                            <p
+                                                class="text-xs font-bold text-slate-300 group-hover:text-white transition-colors">
+                                                Light (Clean)</p>
+                                            <p class="text-[9px] text-slate-500">Daytime optimized view</p>
+                                        </div>
+                                        <div class="w-4 h-4 rounded-full border-2 border-slate-700"></div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label
+                                    class="text-[10px] font-black text-slate-500 uppercase tracking-widest block mb-6">Workspace
+                                    Color</label>
+                                <div class="flex flex-wrap gap-4">
+                                    <button
+                                        class="w-10 h-10 rounded-full bg-blue-500 border-4 border-[#1e293b] ring-4 ring-blue-500/30 shadow-xl transition-all scale-110"></button>
+                                    <button
+                                        class="w-10 h-10 rounded-full bg-indigo-500 border-4 border-transparent hover:border-[#1e293b] transition-all hover:scale-110"></button>
+                                    <button
+                                        class="w-10 h-10 rounded-full bg-purple-500 border-4 border-transparent hover:border-[#1e293b] transition-all hover:scale-110"></button>
+                                    <button
+                                        class="w-10 h-10 rounded-full bg-emerald-500 border-4 border-transparent hover:border-[#1e293b] transition-all hover:scale-110"></button>
+                                    <button
+                                        class="w-10 h-10 rounded-full bg-rose-500 border-4 border-transparent hover:border-[#1e293b] transition-all hover:scale-110"></button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="flex justify-end items-center gap-6 pt-8 border-t border-white/5">
+                    <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest mr-auto">Settings last
+                        saved 4m ago</p>
+                    <button
+                        class="px-10 py-4 bg-slate-800/50 hover:bg-slate-800 text-white rounded-2xl font-black text-xs transition-all active:scale-95 border border-white/5">DISCARD</button>
+                    <button
+                        class="px-12 py-4 bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-500 hover:to-indigo-600 text-white rounded-2xl font-black text-xs transition-all active:scale-95 shadow-2xl shadow-blue-500/20">SAVE
+                        CHANGES</button>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>
